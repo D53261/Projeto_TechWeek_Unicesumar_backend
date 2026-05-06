@@ -1,4 +1,4 @@
-package com.example.ProjetoWeekTech.controllers.dto;
+package com.example.ProjetoWeekTech.controllers.participantes.dto;
 
 import com.example.ProjetoWeekTech.models.Participantes;
 import jakarta.validation.constraints.NotBlank;

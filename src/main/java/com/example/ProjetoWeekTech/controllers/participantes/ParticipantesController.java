@@ -1,6 +1,6 @@
-package com.example.ProjetoWeekTech.controllers;
+package com.example.ProjetoWeekTech.controllers.participantes;
 
-import com.example.ProjetoWeekTech.controllers.dto.ParticipantesDTO;
+import com.example.ProjetoWeekTech.controllers.participantes.dto.ParticipantesDTO;
 import com.example.ProjetoWeekTech.models.Participantes;
 import com.example.ProjetoWeekTech.repository.ParticipantesRepository;
 import com.example.ProjetoWeekTech.services.ParticipantesService;

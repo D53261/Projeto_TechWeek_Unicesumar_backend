@@ -1,5 +1,19 @@
 package com.example.ProjetoWeekTech.models;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+import lombok.ToString;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import org.hibernate.annotations.CreationTimestamp;
+
 @Entity
 @Table(name = "projetos")
 @Data
@@ -19,4 +33,8 @@ public class Projeto {
 
     @Column(name = "descricao", nullable = false)
     private String descricao;
+
+    @CreationTimestamp
+    @Column(name = "data_criacao", nullable = false)
+    private LocalDate data_criacao;
 }

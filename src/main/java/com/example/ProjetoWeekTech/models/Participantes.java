@@ -28,7 +28,13 @@ public class Participantes {
     private String ra;
 
     @Column(name = "coffe_break", nullable = false)
-    private boolean coffeBreak;
+    private boolean coffe;
+
+    @Column(name = "curso")
+    private String curso;
+
+    @Column(name = "serie")
+    private String serie;
 
     @CreationTimestamp
     @Column(name = "data_inscricao", nullable = false)

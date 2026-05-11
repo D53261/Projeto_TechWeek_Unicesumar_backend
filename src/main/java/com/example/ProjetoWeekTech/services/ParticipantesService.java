@@ -25,4 +25,8 @@ public class ParticipantesService {
     public List<Participantes> buscarTodos() {
         return repository.findAll();
     }
+
+    public Optional<Participantes> buscarPorNome(String nome) { return repository.findByNome(nome); }
+
+    public Optional<Participantes> buscarPorNomeAndEmail(String nome, String email) { return repository.findByNomeAndEmail(nome, email); }
 }

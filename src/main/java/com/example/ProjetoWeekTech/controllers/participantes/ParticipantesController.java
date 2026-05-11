@@ -1,8 +1,6 @@
-package com.example.ProjetoWeekTech.controllers;
+package com.example.ProjetoWeekTech.controllers.participantes;
 
-import com.example.ProjetoWeekTech.controllers.dto.ParticipantesDTO;
 import com.example.ProjetoWeekTech.models.Participantes;
-import com.example.ProjetoWeekTech.repository.ParticipantesRepository;
 import com.example.ProjetoWeekTech.services.ParticipantesService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -38,10 +36,43 @@ public class ParticipantesController {
                     participantes.getNome(),
                     participantes.getEmail(),
                     participantes.getRa(),
-                    participantes.isCoffeBreak()
+                    participantes.isCoffe(),
+                    participantes.getCurso(),
+                    participantes.getSerie()
             );
             return ResponseEntity.ok(dto);
         }
+        return ResponseEntity.notFound().build();
+    }
+
+    @CrossOrigin(origins = "*")
+    @PostMapping("/coffe-break")
+    public ResponseEntity<?> mudarCoffeeBreak(@RequestBody CoffeeRequestDTO coffeeRequestDTO) {
+
+        Optional<Participantes> participanteOpcional =
+                service.buscarPorNomeAndEmail(coffeeRequestDTO.getNome(), coffeeRequestDTO.getEmail());
+
+        if (participanteOpcional.isPresent()) {
+
+            Participantes participante = participanteOpcional.get();
+
+            participante.setCoffe(true);
+
+            service.salvar(participante);
+
+            ParticipantesDTO dto = new ParticipantesDTO(
+                    participante.getId(),
+                    participante.getNome(),
+                    participante.getEmail(),
+                    participante.getRa(),
+                    participante.isCoffe(),
+                    participante.getCurso(),
+                    participante.getSerie()
+            );
+
+            return ResponseEntity.ok(dto);
+        }
+
         return ResponseEntity.notFound().build();
     }
 
@@ -53,7 +84,9 @@ public class ParticipantesController {
                 participantes.getNome(),
                 participantes.getEmail(),
                 participantes.getRa(),
-                participantes.isCoffeBreak()
+                participantes.isCoffe(),
+                participantes.getCurso(),
+                participantes.getSerie()
         )).toList());
     }
 }

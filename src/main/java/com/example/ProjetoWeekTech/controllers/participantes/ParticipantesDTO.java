@@ -1,4 +1,4 @@
-package com.example.ProjetoWeekTech.controllers.dto;
+package com.example.ProjetoWeekTech.controllers.participantes;
 
 import com.example.ProjetoWeekTech.models.Participantes;
 import jakarta.validation.constraints.NotBlank;
@@ -17,9 +17,16 @@ public record ParticipantesDTO (
         @Size(min = 1, max = 255, message = "O e-mail deve conter entre 1 e 255 caracteres")
         String email,
 
+        @Size(min = 1, max = 10, message = "O RA deve conter entre 1 e 10 caracteres")
         String ra,
 
-        boolean coffeBreak
+        boolean coffe,
+
+        @Size(min = 1, max = 255, message = "O curso deve conter entre 1 e 255 caracteres")
+        String curso,
+
+        @Size(min = 1, max = 255, message = "O serie deve conter entre 1 e 255 caracteres")
+        String serie
 ) {
 
     public Participantes mapear() {
@@ -32,7 +39,9 @@ public record ParticipantesDTO (
         participantes.setNome(this.nome);
         participantes.setEmail(this.email);
         participantes.setRa(this.ra);
-        participantes.setCoffeBreak(this.coffeBreak);
+        participantes.setCoffe(this.coffe);
+        participantes.setCurso(this.curso);
+        participantes.setSerie(this.serie);
 
         return participantes;
     }

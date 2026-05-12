@@ -59,7 +59,8 @@ async function enviarInscricao() {
 
     msg.className = 'form-msg error';
 
-    msg.innerText = 'Email inválido!';
+    msg.innerText =
+      'Email inválido!';
 
     return;
   }
@@ -98,10 +99,20 @@ async function enviarInscricao() {
 
   } catch (e) {
 
+    console.error(e);
+
     msg.className = 'form-msg error';
 
-    msg.innerText =
-      e.message || 'Erro ao cadastrar';
+    if (e.message && e.message.includes('409')) {
+
+      msg.innerText =
+        'Este RA já está cadastrado.';
+
+    } else {
+
+      msg.innerText =
+        'Erro ao cadastrar participante.';
+    }
   }
 }
 

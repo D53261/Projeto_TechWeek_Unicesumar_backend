@@ -24,7 +24,7 @@ public class Participantes {
     @Column(name = "email", nullable = false)
     private String email;
 
-    @Column(name = "ra")
+    @Column(name = "ra", unique = true)
     private String ra;
 
     @Column(name = "coffe_break", nullable = false)

@@ -11,7 +11,7 @@ public record ProjetoDTO(
 
         @NotBlank(message = "O nome é obrigatório")
         @Size(min = 1, max = 255, message = "O nome deve conter entre 1 e 255 caracteres")
-        String nome,
+        String nomeResponsavel,
 
         @NotBlank(message = "O RA é obrigatório")
         @Size(min = 1, max = 10, message = "O RA deve conter entre 1 e 10 caracteres")
@@ -31,7 +31,7 @@ public record ProjetoDTO(
             projeto.setId(this.id);
         }
 
-        projeto.setNomeResponsavel(this.nome);
+        projeto.setNomeResponsavel(this.nomeResponsavel);
         projeto.setRa(this.ra);
         projeto.setNomeProjeto(this.nomeProjeto);
         projeto.setDescricao(this.descricao);

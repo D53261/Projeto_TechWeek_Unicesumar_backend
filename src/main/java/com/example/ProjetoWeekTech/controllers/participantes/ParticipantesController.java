@@ -4,10 +4,12 @@ import com.example.ProjetoWeekTech.models.Participantes;
 import com.example.ProjetoWeekTech.services.ParticipantesService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,9 +21,14 @@ public class ParticipantesController {
 
     @CrossOrigin(origins = "*")
     @PostMapping
-    public ResponseEntity<Participantes> salvar(@RequestBody @Valid Participantes participantes) {
-        service.salvar(participantes);
-        return ResponseEntity.ok(participantes);
+    public ResponseEntity<?> salvar(@RequestBody Participantes participante) {
+        try {
+            Participantes salvo = service.salvar(participante);
+            return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("mensagem", e.getMessage()));
+        }
     }
 
     @CrossOrigin(origins = "*")

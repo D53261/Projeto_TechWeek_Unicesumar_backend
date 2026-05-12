@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface ParticipantesRepository extends JpaRepository<Participantes, UUID> {
     public Optional<Participantes> findByNome(String nome);
     Optional<Participantes> findByNomeAndEmail(String nome, String email);
+    boolean existsByRa(String ra);
 }

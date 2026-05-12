@@ -14,8 +14,11 @@ import java.util.UUID;
 public class ParticipantesService {
     private final ParticipantesRepository repository;
 
-    public void salvar(Participantes participantes) {
-        repository.save(participantes);
+    public Participantes salvar(Participantes participante) {
+        if (repository.existsByRa(participante.getRa())) {
+            throw new RuntimeException("RA já cadastrado");
+        }
+        return repository.save(participante);
     }
 
     public Optional<Participantes> buscarPorId(UUID id) {

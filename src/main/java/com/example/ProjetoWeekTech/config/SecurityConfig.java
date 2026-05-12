@@ -57,7 +57,9 @@ public class SecurityConfig {
                                 "/style.css",
                                 "/js/**",
                                 // API
+                                "/participantes",
                                 "/participantes/**",
+                                "/projeto",
                                 "/projeto/**"
                         ).permitAll()
 

@@ -29,7 +29,7 @@ public class ProjetoController {
     public ResponseEntity<ProjetoDTO> buscarPorId(@PathVariable String id) {
         UUID idProjeto = UUID.fromString(id);
         Optional<Projeto> projetoOpcional = service.buscarPorId(idProjeto);
-        if (!projetoOpcional.isPresent()) {
+        if (projetoOpcional.isPresent()) {
             Projeto projeto = projetoOpcional.get();
             ProjetoDTO dto = new ProjetoDTO(
                     projeto.getId(),
@@ -45,10 +45,10 @@ public class ProjetoController {
 
     @CrossOrigin(origins = "*")
     @GetMapping("/busca-nome/{nome}")
-    public ResponseEntity<List<ProjetoDTO>> buscarPorNome(@RequestBody String nome) {
+    public ResponseEntity<List<ProjetoDTO>> buscarPorNome(@PathVariable String nome) {
         String nomeProjeto = nome.trim();
         Optional<Projeto> projetoOpcional = service.buscarPorNomeResponsavel(nomeProjeto);
-        if (!projetoOpcional.isPresent()) {
+        if (projetoOpcional.isPresent()) {
             Projeto projeto = projetoOpcional.get();
             ProjetoDTO dto = new ProjetoDTO(
                     projeto.getId(),
@@ -64,10 +64,10 @@ public class ProjetoController {
 
     @CrossOrigin(origins = "*")
     @GetMapping("/busca-projeto/{nome}")
-    public ResponseEntity<List<ProjetoDTO>> buscarPorNomeProjeto(@RequestBody String nome) {
+    public ResponseEntity<List<ProjetoDTO>> buscarPorNomeProjeto(@PathVariable String nome) {
         String nomeProjeto = nome.trim();
         Optional<Projeto> projetoOpcional = service.buscarPorNomeProjeto(nomeProjeto);
-        if (!projetoOpcional.isPresent()) {
+        if (projetoOpcional.isPresent()) {
             Projeto projeto = projetoOpcional.get();
             ProjetoDTO dto = new ProjetoDTO(
                     projeto.getId(),
